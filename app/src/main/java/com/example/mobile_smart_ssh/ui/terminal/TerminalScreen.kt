@@ -129,7 +129,7 @@ fun TerminalContent(
                         Spacer(modifier = Modifier.width(8.dp))
                         Column {
                             Text(
-                                text = "termux // ssh",
+                                text = "Terminal",
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 14.sp,
                                 fontFamily = FontFamily.Monospace,

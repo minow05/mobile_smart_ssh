@@ -93,7 +93,7 @@ fun ResourceMonitorContent(
             TopAppBar(
                 title = {
                     Column {
-                        Text("Monitor Zasobów & Kwot", fontWeight = FontWeight.Bold, fontSize = 16.sp)
+                        Text("Monitor zasobów", fontWeight = FontWeight.Bold, fontSize = 16.sp)
                         Text(
                             text = if (state.lastRefreshTime > 0) {
                                 val sdf = SimpleDateFormat("HH:mm:ss", Locale.getDefault())
@@ -161,7 +161,7 @@ fun ResourceMonitorContent(
                 percentage = res.ramPercentage,
                 details = listOf(
                     "Użycie" to "${res.ramUsed} / ${res.ramTotal}",
-                    "Zajętość" to String.format(Locale.US, "%.1f %%", res.ramPercentage)
+                    "Wykorzystanie" to String.format(Locale.US, "%.1f %%", res.ramPercentage)
                 )
             )
 
@@ -173,7 +173,7 @@ fun ResourceMonitorContent(
                 icon = Icons.Default.Storage,
                 percentage = res.diskPercentage,
                 details = listOf(
-                    "Zajętość" to "${res.diskUsed} / ${res.diskTotal}",
+                    "Zajęte miejsce" to "${res.diskUsed} / ${res.diskTotal}",
                     "Wolne miejsce" to res.diskFree
                 )
             )
@@ -347,7 +347,7 @@ private fun QuotaMetricCard(
                 Icon(Icons.Default.PieChart, contentDescription = null, tint = IndigoSecondary, modifier = Modifier.size(20.dp))
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = "Limit kwoty dyskowej",
+                    text = "Limit przestrzeni dyskowej",
                     fontWeight = FontWeight.Bold,
                     fontSize = 14.sp,
                     color = Color.White
